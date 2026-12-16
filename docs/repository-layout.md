@@ -41,13 +41,15 @@ compact and omits build output such as `target/`.
 │   ├── build-tools-common.sh
 │   ├── check-build-tools.sh
 │   └── install-build-tools.sh
+├── assets/
 ├── src/
-
+│   ├── audio.rs
+│   ├── game/
+│   ├── view/
+│   ├── tests.rs
 │   ├── lib.rs
 │   └── main.rs
 
-├── tests/
-│   └── stub.rs
 ├── tools/
 │   └── mold/
 │       ├── SHA256SUMS
@@ -55,6 +57,8 @@ compact and omits build output such as `target/`.
 ├── .yamllint-estate.yml
 ├── .yamllint.yml
 ├── AGENTS.md
+├── Cargo.lock
+├── Cross.toml
 ├── Cargo.toml
 ├── LICENSE
 ├── Makefile
@@ -114,10 +118,11 @@ compact and omits build output such as `target/`.
 
 - `scripts/`: Holds the build-tool installer and the read-only checker shared
   by the Make targets.
-- `tests/`: Holds integration and behavioural tests that exercise public
-  behaviour.
-- `tests/stub.rs`: Keeps the generated test directory valid until real tests
-  replace it.
+- `assets/` holds the embedded office, logo, robot, and item artwork.
+- `src/game/` owns the shift rules and deterministic tests.
+- `src/view/` renders the playfield, text, and feedback.
+- `src/audio.rs` synthesizes sound cues.
+- `src/tests.rs` exercises the cabinet without a display.
 - `tools/mold/`: Pins the `mold` release version and the checksums the
   installer verifies.
 - `.yamllint.yml`: Extends the shared estate configuration with local ignores

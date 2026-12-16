@@ -1,30 +1,37 @@
-# User Guide
+# Kane no Codex
 
-This guide explains how to use the generated project after rendering it from
-the template.
+Four AI assistants. One senior developer. Forty-eight pull requests (PRs)
+before clocking off. Somewhere in that queue is a pelican.
 
-## First Steps After Rendering
+![Four incoming reviews, including a suspicious wrist in the Codex lane](gameplay.png)
 
-Initialize version control and stage the rendered files, then install the
-pinned toolchain and build tools, before running any gate:
+## Play
 
-```sh
-# Created with `git fafo`? Git is already set up and pushed; skip the next line.
-git init && git add -A      # The spelling gate enumerates tracked files
-make install-build-tools    # Install the pinned toolchain components and build tools
-make all                    # Run formatting, linting, tests, and spelling
-```
+Run `cargo run --release` from the repository root on a desktop with a graphics
+driver supported by Pixels. Linux builds require ALSA development headers
+(`libasound2-dev` on Ubuntu), `pkg-config`, Clang, and `mold`. The executable
+embeds its art. No network connection or AI account is needed to play. The game
+displays `NO AUDIO` if sound is unavailable.
 
-The spelling gate enumerates its inputs with `git ls-files`, so `make all`,
-`make markdownlint` and `make spelling` have nothing to check until the project
-is a Git repository with its files staged.
+Press Enter to start. Up and Down select a lane and wrap at the edges. The gold
+outline marks the leftmost PR in the selected lane. Judge it before it reaches
+the red line.
 
-## Generated Tooling
+- Press X to reject a PR containing a bell, goblin, RSI, shogoth, pelican,
+  or purple card. RSI means recursive self-improvement. The bandaged wrist
+  suggests another interpretation.
+- Press Z to merge if all three tiles are safe.
+- Press Space after six correct calls to freeze deliveries and deadlines
+  for three seconds. Reviews can continue during the freeze.
+- Press P to pause or resume. Losing focus also pauses the shift.
+- Press M to toggle sound, F to reduce motion, or Escape to exit.
 
-Generated projects use Rust 2024, a pinned nightly toolchain, strict lint
-settings, and documented starter code. Library projects render `src/lib.rs`.
-Application projects render `src/main.rs`, `src/lib.rs`, release automation, and
-`[package.metadata.binstall]` metadata for binary installation.
+Each mistake or missed deadline costs one of five hearts and breaks the streak.
+A correct review scores 100 points times the current streak, capped at 1,000
+per review. The belts speed up after 16 and 32 reviews. Finish all 48 with a
+heart left to ship. Enter deals a new shift after either ending.
+
+## Build tooling
 
 This project relies on the Polonius alpha borrow checker, the default on its
 dated nightly toolchain (2026-08-06 or later), so no compiler flag is involved

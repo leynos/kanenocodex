@@ -1,6 +1,25 @@
 # Developer Guide
 
-This guide explains the contributor workflow for the generated project.
+## Arcade architecture
+
+The executable calls `kane_no_codex::run()` on the main thread. The winit event
+loop owns the window, Pixels surface, and optional CPAL output. The game uses a
+seeded `fastrand` generator. Only the cabinet advances it through the rules in
+`src/game/`. Each lane is a first-in, first-out queue. A verdict removes one
+front request. Each tick advances deadlines before admitting new work. The
+cabinet catches up at most five ticks after a stall.
+
+The renderer reads the game and consumes feedback cues. It uses `image` to
+decode embedded images once, then draws a 640 by 360 RGBA frame for Pixels. The
+first six positions of the four-column item sheet are the blocked sprites, in
+legend order. Changes to that order must update the legend and review tests
+together. The art was generated for this game with ImageGen.
+
+CPAL plays short monophonic phrases. Its four-slot channel drops excess cues
+under load. The output stream lives until the cabinet closes. Linux CI and
+coverage install ALSA development headers. `Cross.toml` requests the
+corresponding target packages for Linux release containers. The nightly,
+backend, and linker choices below still apply.
 
 ## Local Workflow
 

@@ -2,14 +2,22 @@
 name = "kane_no_codex"
 version = "0.1.0"
 edition = "2024"
-description = "Silly game"
+description = "An arcade game about surviving code review"
 license = "ISC"
 repository = "https://github.com/leynos/kanenocodex"
 readme = "README.md"
-keywords = ["rust", "template"]
+keywords = ["rust", "arcade"]
 categories = ["games"]
 
 [dependencies]
+pixels = "0.17.2"
+winit = "0.30.13"
+image = {version = "0.25.10", default-features = false, features = ["png"]}
+cpal = "0.15.3"
+fastrand = "2.3.0"
+
+[dev-dependencies]
+rstest = "0.29.1"
 
 # The package.metadata.binstall pkg-url intentionally mixes Jinja2 values
 # rendered at project generation with single-brace cargo-binstall variables
