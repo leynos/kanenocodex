@@ -15,11 +15,16 @@ first six positions of the four-column item sheet are the blocked sprites, in
 legend order. Changes to that order must update the legend and review tests
 together. The art was generated for this game with ImageGen.
 
-CPAL plays short monophonic phrases. Its four-slot channel drops excess cues
-under load. The output stream lives until the cabinet closes. Linux CI and
-coverage install ALSA development headers. `Cross.toml` requests the
-corresponding target packages for Linux release containers. The nightly,
-backend, and linker choices below still apply.
+CPAL plays short monophonic phrases. Linux builds enable the native PulseAudio
+client so WSLg can play through its existing server. CPAL falls back to ALSA
+when it cannot initialize the PulseAudio host. Run
+`cargo test desktop_playback -- --ignored` with a live output device to check
+the clock-in cue. Linux PulseAudio requests 512 frames per callback to avoid
+long queues of silence. Other hosts keep their default buffer. Its four-slot
+channel drops excess cues under load. The output stream lives until the cabinet
+closes. Linux CI and coverage install ALSA development headers. `Cross.toml`
+requests the corresponding target packages for Linux release containers. The
+nightly, backend, and linker choices below still apply.
 
 ## Local Workflow
 

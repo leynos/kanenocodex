@@ -11,7 +11,9 @@ Run `cargo run --release` from the repository root on a desktop with a graphics
 driver supported by Pixels. Linux builds require ALSA development headers
 (`libasound2-dev` on Ubuntu), `pkg-config`, Clang, and `mold`. The executable
 embeds its art. No network connection or AI account is needed to play. The game
-displays `NO AUDIO` if sound is unavailable.
+displays `NO AUDIO` if sound is unavailable. The title waits silently for
+Enter, which plays a rising four-note cue. On Linux, check that PulseAudio or
+an ALSA device is available before restarting the game.
 
 Press Enter to start. Up and Down select a lane and wrap at the edges. The gold
 outline marks the leftmost PR in the selected lane. Judge it before it reaches
