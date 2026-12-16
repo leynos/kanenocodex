@@ -15,16 +15,33 @@ first six positions of the four-column item sheet are the blocked sprites, in
 legend order. Changes to that order must update the legend and review tests
 together. The art was generated for this game with ImageGen.
 
-CPAL plays short monophonic phrases. Linux builds enable the native PulseAudio
-client so WSLg can play through its existing server. CPAL falls back to ALSA
-when it cannot initialize the PulseAudio host. Run
-`cargo test desktop_playback -- --ignored` with a live output device to check
-the clock-in cue. Linux PulseAudio requests 512 frames per callback to avoid
-long queues of silence. Other hosts keep their default buffer. Its four-slot
-channel drops excess cues under load. The output stream lives until the cabinet
-closes. Linux CI and coverage install ALSA development headers. `Cross.toml`
-requests the corresponding target packages for Linux release containers. The
-nightly, backend, and linker choices below still apply.
+CPAL mixes four music voices with one independent cue voice. Linux builds
+enable the native PulseAudio client so WSLg can play through its existing
+server. CPAL falls back to ALSA when it cannot initialize the PulseAudio host.
+Run `cargo test desktop_playback -- --ignored` with a live output device to
+check the clock-in cue and score separately. Linux PulseAudio requests 512
+frames per callback to avoid long queues of silence. Other hosts keep their
+default buffer. The four-slot channel drops excess cues under load. The output
+stream lives until the cabinet closes. Linux CI and coverage install ALSA
+development headers. `Cross.toml` requests the corresponding target packages
+for Linux release containers. The nightly, backend, and linker choices below
+still apply.
+
+### Tracker playback
+
+The cabinet publishes the tempo once per update. The title runs at 125 beats
+per minute. During a shift the base is 120 plus 12 per wave and five per queued
+request, counting up to eight. The callback advances the row clock four times
+per beat. Zero tempo holds playback. A fresh shift rewinds the pattern and
+samples. Music mute keeps the clock running.
+
+Only the mixer owns a player. The `modfile` crate parses the embedded score
+before the stream starts. The player reads the order table and runs four sample
+cursors at the original Amiga clock rate. Advancing rows independently of
+sample pitch lets the cabinet react immediately without rendering multiple
+mixes. Keep edits to the shipped module within its tested subset of four
+channels, 64-row patterns, explicit instruments, and one-shot samples with zero
+finetune and no effects. The parser only receives the trusted embedded asset.
 
 ## Local Workflow
 

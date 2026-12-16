@@ -8,6 +8,7 @@ documentation set.
 - [User guide](users-guide.md) explains how to use the arcade game.
 - [Arcade implementation plan](execplans/arcade.md) records delivery and
   verification.
+- [Tracker plan](execplans/tracker.md) covers the adaptive soundtrack.
 - [Developer guide](developers-guide.md) explains the local workflow and
   implementation tooling for contributors.
 - [Repository layout](repository-layout.md) explains the generated project's

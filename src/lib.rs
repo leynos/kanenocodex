@@ -1,6 +1,7 @@
 //! Desktop cabinet for Kane no Codex.
 mod audio;
 mod game;
+mod music;
 #[cfg(test)]
 mod tests;
 mod view;
@@ -112,8 +113,13 @@ impl Cabinet {
         match key {
             KeyCode::KeyF => self.view.quiet = !self.view.quiet,
             KeyCode::KeyM => {
-                if let Some(sound) = &mut self.sound {
-                    sound.muted = !sound.muted;
+                if let Some(sound) = &self.sound {
+                    sound.toggle_master();
+                }
+            }
+            KeyCode::KeyN => {
+                if let Some(sound) = &self.sound {
+                    sound.toggle_music();
                 }
             }
             KeyCode::KeyP | KeyCode::Enter => self.transition(key),
@@ -213,6 +219,9 @@ impl ApplicationHandler for Cabinet {
             // Discard long stalls so resuming a laptop cannot cost a whole shift.
             self.next = self.next.max(now.checked_sub(STEP * 4).unwrap_or(now));
             self.catch_up(now);
+            if let Some(sound) = &self.sound {
+                sound.sync(&self.game);
+            }
             if let Some((window, _)) = &self.display {
                 window.request_redraw();
             }

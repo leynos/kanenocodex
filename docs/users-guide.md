@@ -3,7 +3,7 @@
 Four AI assistants. One senior developer. Forty-eight pull requests (PRs)
 before clocking off. Somewhere in that queue is a pelican.
 
-![Four incoming reviews, including a suspicious wrist in the Codex lane](gameplay.png)
+![Four incoming reviews, including a bell in the Codex lane](gameplay.png)
 
 ## Play
 
@@ -11,9 +11,9 @@ Run `cargo run --release` from the repository root on a desktop with a graphics
 driver supported by Pixels. Linux builds require ALSA development headers
 (`libasound2-dev` on Ubuntu), `pkg-config`, Clang, and `mold`. The executable
 embeds its art. No network connection or AI account is needed to play. The game
-displays `NO AUDIO` if sound is unavailable. The title waits silently for
-Enter, which plays a rising four-note cue. On Linux, check that PulseAudio or
-an ALSA device is available before restarting the game.
+displays `NO AUDIO` if sound is unavailable. The title plays *Merge Rush*.
+Enter restarts the track with a rising four-note cue. On Linux, check that
+PulseAudio or an ALSA device is available before restarting the game.
 
 Press Enter to start. Up and Down select a lane and wrap at the edges. The gold
 outline marks the leftmost PR in the selected lane. Judge it before it reaches
@@ -26,7 +26,12 @@ the red line.
 - Press Space after six correct calls to freeze deliveries and deadlines
   for three seconds. Reviews can continue during the freeze.
 - Press P to pause or resume. Losing focus also pauses the shift.
-- Press M to toggle sound, F to reduce motion, or Escape to exit.
+- Press N to toggle music while keeping verdict sounds. M mutes all audio.
+- Press F to reduce motion or Escape to exit.
+
+The music speeds up with each wave and each outstanding PR. Coffee drops the
+tempo to 108 beats per minute. Pausing holds the track in place. The original
+[four-channel module](../assets/merge-rush.mod) can also be opened in a tracker.
 
 Each mistake or missed deadline costs one of five hearts and breaks the streak.
 A correct review scores 100 points times the current streak, capped at 1,000

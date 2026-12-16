@@ -45,6 +45,7 @@ compact and omits build output such as `target/`.
 ├── src/
 │   ├── audio.rs
 │   ├── game/
+│   ├── music/
 │   ├── view/
 │   ├── tests.rs
 │   ├── lib.rs
@@ -118,10 +119,12 @@ compact and omits build output such as `target/`.
 
 - `scripts/`: Holds the build-tool installer and the read-only checker shared
   by the Make targets.
-- `assets/` holds the embedded office, logo, robot, and item artwork.
+- `assets/` holds the embedded office, logo, robot, and item artwork,
+  plus the tracker score.
 - `src/game/` owns the shift rules and deterministic tests.
 - `src/view/` renders the playfield, text, and feedback.
-- `src/audio.rs` synthesizes sound cues.
+- `src/audio.rs` mixes sound cues and music.
+- `src/music/` owns the tracker clock and sample playback.
 - `src/tests.rs` exercises the cabinet without a display.
 - `tools/mold/`: Pins the `mold` release version and the checksums the
   installer verifies.

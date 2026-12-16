@@ -76,7 +76,7 @@ impl View {
         self.legend();
         self.frame.text((10, 346, 1), sound, BLUE);
         self.frame.text(
-            (100, 346, 1),
+            (115, 346, 1),
             if self.quiet {
                 "F LOW MOTION"
             } else {
